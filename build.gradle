@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.nanik'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Soot for bytecode analysis
+    implementation 'org.soot-oss:soot:4.4.1'
+
+    // Neo4j Java driver (compatible with Java 11+)
+    implementation 'org.neo4j.driver:neo4j-java-driver:4.4.12'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+
+    // CLI
+    implementation 'commons-cli:commons-cli:1.6.0'
+
+    // JSON processing (for metadata)
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.0'
+
+    // Testing
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.testcontainers:neo4j:1.17.6'
+    testImplementation 'org.testcontainers:junit-jupiter:1.17.6'
+    testImplementation 'org.mockito:mockito-core:5.8.0'
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+}
+
+application {
+    mainClass = 'com.nanik.etl.JavaToGraphETL'
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.nanik.etl.JavaToGraphETL'
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+test {
+    useJUnitPlatform()
+
+    // Increase memory for Soot operations
+    jvmArgs '-Xmx2g'
+
+    // Enable TestContainers
+    systemProperty 'testcontainers.reuse.enable', 'true'
+}
