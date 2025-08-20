@@ -40,3 +40,23 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Proprietary Files ###
+# Exclude proprietary JAR files
+data/taskservice-*.jar
+data/*-SNAPSHOT.jar
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!mcp-server/build/libs/serpent-mcp-server.jar
+
+### Build Artifacts ###
+# MCP Server build artifacts
+mcp-server/build/
+mcp-server/.gradle/
+
+### Test Scripts ###
+test_all_mcp_endpoints.sh
+
+### Logs ###
+*.log
+logs/
