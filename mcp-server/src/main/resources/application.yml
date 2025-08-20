@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: java-code-analysis-mcp
+  
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:password}
+    
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: NON_NULL
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.nanik.mcp: ${LOG_LEVEL:INFO}
+    org.springframework.data.neo4j: WARN
+    org.neo4j.driver: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# MCP Server specific configuration
+mcp:
+  server:
+    name: "java-code-analysis-mcp"
+    version: "1.0.0"
+    description: "MCP server for Java code analysis using Neo4j graph database"
+    protocol-version: "2024-11-05"
+  
+  capabilities:
+    tools:
+      list-changed: true
+    resources:
+      subscribe: false
+      list-changed: false
+    logging:
+      level: "info"
