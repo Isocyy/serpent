@@ -1,22 +1,132 @@
-# Java-to-Graph ETL Pipeline
+# 🐍 **Serpent - Java Code Intelligence Platform**
 
-A comprehensive ETL pipeline that extracts Java bytecode from compiled artifacts (JARs or class directories), analyzes the code structure using Soot framework, and loads the semantic graph into Neo4j database.
+**Comprehensive Java-to-Graph ETL pipeline with AI-powered MCP server for advanced code analysis, control flow modeling, and intelligent insights.**
 
-## Overview
+[![Java](https://img.shields.io/badge/Java-11+-orange.svg)](https://openjdk.java.net/)
+[![Neo4j](https://img.shields.io/badge/Neo4j-4.4+-blue.svg)](https://neo4j.com/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7+-green.svg)](https://spring.io/projects/spring-boot)
+[![MCP](https://img.shields.io/badge/MCP-55%20Tools-purple.svg)](https://modelcontextprotocol.io/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
 
-This ETL pipeline serves as a bridge between Java bytecode and graph databases, enabling:
-- **Code Intelligence**: Complete understanding of class hierarchies, method calls, and control flow
-- **Dependency Analysis**: Track static vs instance calls, inheritance relationships
-- **Test Generation**: Foundation for automated test generation tools
-- **Impact Analysis**: Understand code changes and their effects
+---
 
-## Features
+## 🎯 **What is Serpent?**
 
-- **Complete Bytecode Analysis**: Uses Soot framework for comprehensive bytecode parsing
-- **Rich Graph Schema**: Models classes, methods, fields, branch points, call sites, and relationships
-- **Neo4j Integration**: Efficient loading with constraints, indexes, and batch processing
-- **CLI Interface**: Easy-to-use command-line tool
-- **Comprehensive Testing**: Full test suite with TestContainers for Neo4j integration
+Serpent is a powerful **Java code intelligence platform** that combines:
+
+- **🔄 ETL Pipeline**: Extracts comprehensive metadata from Java JAR files
+- **📊 Graph Database**: Stores code relationships in Neo4j for advanced analysis
+- **🤖 MCP Server**: Provides 55 AI-ready tools for intelligent code analysis
+- **🌊 Control Flow Modeling**: Detailed branch points, loops, and execution paths
+- **🔍 Advanced Analytics**: Dead code detection, complexity analysis, impact assessment
+
+### **Perfect for:**
+- **AI Agents** - 55 MCP tools for intelligent code analysis
+- **Code Reviews** - Automated quality assessment and risk analysis
+- **Refactoring** - Impact analysis and dependency tracking
+- **Architecture Analysis** - Comprehensive system understanding
+- **Technical Debt** - Dead code detection and complexity metrics
+
+---
+
+## 🚀 **Quick Start**
+
+### **1. Prerequisites**
+```bash
+# Required
+- Docker & Docker Compose
+- Java 11+
+- Git
+
+# Optional (for local development)
+- Gradle 7.6+
+- Neo4j Desktop
+```
+
+### **2. Clone & Setup**
+```bash
+git clone <your-repo-url>
+cd Serpent
+chmod +x run-etl.sh
+```
+
+### **3. Run Analysis (One Command)**
+```bash
+# Analyze your JAR file
+./run-etl.sh data/your-app.jar com.example:your-app:1.0.0
+```
+
+**This will:**
+- ✅ Start Neo4j database
+- ✅ Run comprehensive ETL analysis
+- ✅ Start MCP server with 55 tools
+- ✅ Verify everything is working
+
+### **4. Access Your Analysis**
+- **Neo4j Browser**: http://localhost:7474 (neo4j/password)
+- **MCP Server**: http://localhost:8080/mcp (55 AI-ready tools)
+- **Health Check**: http://localhost:8080/mcp/health
+
+---
+
+## 🤖 **MCP Server - 55 AI-Ready Tools**
+
+The MCP (Model Context Protocol) server provides 55 comprehensive tools for AI-powered code analysis:
+
+### **Tool Categories:**
+
+**Phase 1 (Easy) - 15 tools:**
+- `list_artifacts`, `list_classes`, `list_methods`, `list_fields`
+- `get_class_annotations`, `find_classes_by_annotation`, `find_annotations`
+- `find_resources`, `find_top_level_classes`, `class_stats`, `method_stats`
+
+**Phase 2 (Medium) - 16 tools:**
+- `find_implementations`, `find_extended_classes`, `find_overriders`
+- `find_callers`, `find_callees`, `find_dependencies`, `find_dependents`
+- `call_graph_for_class`, `find_entrypoints`, `find_services_controllers`
+
+**Phase 3 (Hard) - 19 tools:**
+- `list_branch_points`, `get_method_control_flow`, `find_all_loops`
+- `global_call_graph`, `find_recursive_methods`, `find_unused_methods`
+- `find_high_fan_in_methods`, `find_reflection_usage`, `get_cyclomatic_complexity`
+
+**Schema & Query - 3 tools:**
+- `get_neo4j_schema`, `execute_custom_query`, `get_schema_visualization`
+
+**System & Discovery - 2 tools:**
+- `discover_tools`, `get_system_status`
+
+### **Example MCP Usage:**
+
+```bash
+# List all available tools
+curl -X POST http://localhost:8080/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+
+# Search for classes
+curl -X POST http://localhost:8080/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_by_name","arguments":{"search_term":"Service"}}}'
+
+# Get database schema
+curl -X POST http://localhost:8080/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_neo4j_schema","arguments":{}}}'
+
+# Execute custom analysis
+curl -X POST http://localhost:8080/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"execute_custom_query","arguments":{"cypher_query":"MATCH (c:Class) RETURN count(c) as totalClasses"}}}'
+```
+
+---
+
+## 📚 **Documentation**
+
+- **[Complete Setup Guide](SETUP_GUIDE.md)** - Detailed installation and usage
+- **[MCP API Reference](MCP_API_REFERENCE.md)** - All 55 available tools
+- **[Implementation Plan](MCP_IMPLEMENTATION_PLAN.md)** - Development roadmap
 
 ## Architecture
 
